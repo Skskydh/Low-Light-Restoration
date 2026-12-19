@@ -149,14 +149,4 @@ Kunjungi tautan Streamlit yang sudah aktif:
 ### C. Pelatihan Penuh dengan GPU Gratis di Google Colab
 Buka file [`LowLight_Restoration_LOL_Colab.ipynb`](LowLight_Restoration_LOL_Colab.ipynb) di Google Colab, aktifkan **T4 GPU**, lalu jalankan sel secara berurutan untuk pelatihan penuh 60–150 epoch tanpa perlu konfigurasi manual.
 
----
 
-## Referensi Utama
-1. C. Wei, W. Wang, W. Yang, and J. Liu, *"Deep Retinex Decomposition for Low-Light Enhancement,"* BMVC, 2018 (Sumber resmi dataset LOL).
-2. K. Zhang, W. Zuo, Y. Chen, D. Meng, and L. Zhang, *"Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising,"* IEEE TIP, 2017 (DnCNN).
-3. C. Chen, Q. Chen, J. Xu, and V. Koltun, *"Learning to See in the Dark,"* CVPR, 2018 (U-Net & Loss L1/SSIM).
-4. C. Guo et al., *"Zero-Reference Deep Curve Estimation for Low-Light Image Enhancement,"* CVPR, 2020 (Zero-DCE).
-5. S. W. Zamir et al., *"Restormer: Efficient Transformer for High-Resolution Image Restoration,"* CVPR, 2022 (Inspirasi atensi kanal ringan).
-6. C. Li et al., *"Low-Light Image and Video Enhancement Using Deep Learning: A Survey,"* IEEE TPAMI, 2022 (Tolok ukur `LOL-test`).
-7. Z. Tian et al., *"A Survey of Deep Learning-Based Low-Light Image Enhancement,"* Sensors, 2023.
-8. Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli, *"Image Quality Assessment: From Error Visibility to Structural Similarity,"* IEEE TIP, 2004 (SSIM).
