@@ -1,0 +1,35 @@
+experiment_name: unet_l1_ssim
+seed: 42
+
+data:
+  root_dir: data/LOL
+  val_ratio: 0.1
+  patch_size: 128
+  patches_per_image: 4
+  num_workers: 2
+
+model:
+  name: unet
+  in_channels: 3
+  out_channels: 3
+  base_channels: 32
+
+loss:
+  name: l1_ssim
+  lambda_l1: 1.0
+  lambda_ssim: 0.5
+
+train:
+  epochs: 150
+  batch_size: 16
+  lr: 2.0e-4
+  min_lr: 1.0e-6
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  val_interval: 5
+  save_sample_interval: 25
+  use_amp: true
+
+paths:
+  checkpoint_dir: checkpoints/unet_l1_ssim
+  result_dir: results/unet_l1_ssim

@@ -1,0 +1,22 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.cache/
+.pytest_cache/
+*.log
+
+# Large training dataset (download via prepare_lol_data.py)
+data/LOL/our485/*.png
+data/LOL/our485/**/*.png
+!data/LOL/our485/**/.gitkeep
+
+# Large model checkpoints (>90MB with optimizer states)
+checkpoints/**/*.pth
+checkpoints/*.pth
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

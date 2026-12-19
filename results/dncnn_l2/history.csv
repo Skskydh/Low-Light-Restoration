@@ -1,0 +1,2 @@
+epoch,lr,train_loss,val_psnr,val_ssim
+1,0.00000100,0.086897,15.2070,0.6688
