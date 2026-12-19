@@ -138,7 +138,7 @@ def resolve_checkpoint(ckpt_dir: str, preferred: str = "best_psnr.pth") -> Optio
     d = Path(ckpt_dir)
     if not d.is_dir():
         return None
-    for fname in (preferred, "best_psnr.pth", "best_ssim.pth", "last.pth"):
+    for fname in (preferred, "best_psnr.pth", "infer_best_psnr.pth", "best_ssim.pth", "last.pth"):
         candidate = d / fname
         if candidate.is_file():
             return candidate
@@ -149,7 +149,7 @@ def list_available_ckpt_files(ckpt_dir: str) -> List[str]:
     d = Path(ckpt_dir)
     if not d.is_dir():
         return []
-    return [f for f in ("best_psnr.pth", "best_ssim.pth", "last.pth") if (d / f).is_file()]
+    return [f for f in ("best_psnr.pth", "infer_best_psnr.pth", "best_ssim.pth", "last.pth") if (d / f).is_file()]
 
 
 def inject_pop_art_css() -> None:

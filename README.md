@@ -47,11 +47,16 @@ python evaluate.py --experiments \
   configs/att_res_unet_l1_ssim.yaml:checkpoints/att_res_unet_l1_ssim/best_psnr.pth
 ```
 
-## 5. Menjalankan Purwarupa Demo Interaktif
-- **Dashboard Perbandingan Streamlit (Disarankan — UI 4-Tahap + Zoomed Patch):**
+## 5. Menjalankan Purwarupa Demo Interaktif & Deploy Online
+- **Dashboard Perbandingan Streamlit (Lokal):**
   ```bash
   streamlit run streamlit_app.py
   ```
+- **Buka / Deploy Online di Streamlit Community Cloud (Publik):**
+  1. Buka [Streamlit Community Cloud](https://share.streamlit.io/) dan masuk dengan akun GitHub (`Skskydh`).
+  2. Klik **New app** → pilih repository `Skskydh/Low-Light-Restoration`, branch `main`, dan Main file path `streamlit_app.py`, lalu klik **Deploy**.
+  3. Atau gunakan tautan deploy cepat:
+     [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=Skskydh/Low-Light-Restoration&branch=main&mainModule=streamlit_app.py)
 - **Alternatif Gradio:**
   ```bash
   python app.py

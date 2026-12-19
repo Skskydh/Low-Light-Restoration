@@ -11,9 +11,10 @@ data/LOL/our485/*.png
 data/LOL/our485/**/*.png
 !data/LOL/our485/**/.gitkeep
 
-# Large model checkpoints (>90MB with optimizer states)
+# Large model checkpoints (>90MB with optimizer states); keep lightweight inference weights for Streamlit demo
 checkpoints/**/*.pth
 checkpoints/*.pth
+!checkpoints/*/infer_best_psnr.pth
 
 # OS / Editor
 .DS_Store
