@@ -317,7 +317,7 @@ def render_hero() -> None:
 
           <div style="flex:0.9;min-width:250px;background:#FFFDF5;border:3px solid #111827;border-radius:12px;padding:12px 14px;box-shadow:4px 4px 0 #111827;">
             <div style="font-size:0.74rem;font-weight:800;color:#2B6BF3;letter-spacing:0.06em;margin-bottom:8px;">
-              PIPELINE EKSPERIMEN (CHECKPOINT 11)
+              PIPELINE EKSPERIMEN UAS DEEP LEARNING
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:0.79rem;font-weight:700;color:#111827;">
               <div style="background:#DBEAFE;border:1.8px solid #111827;border-radius:7px;padding:4px 9px;">1. Baseline 1 → DnCNN (CNN Datar)</div>
