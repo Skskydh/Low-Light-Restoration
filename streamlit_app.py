@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import os
 import time
 from io import BytesIO
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import matplotlib
 matplotlib.use("Agg")
@@ -15,8 +19,21 @@ import torch
 import yaml
 from PIL import Image, ImageDraw
 
+try:
+    torch.set_num_threads(1)
+except Exception:
+    pass
+
 from models import build_model
 from utils import compute_psnr, compute_ssim_metric, count_parameters, tensor_to_pil
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def resolve_app_path(path_like: str | Path) -> Path:
+    """Resolve relative paths against BASE_DIR so deployment CWD never breaks lookups."""
+    p = Path(path_like)
+    return p if p.is_absolute() else (BASE_DIR / p)
 
 st.set_page_config(
     page_title="Low-Light Restoration Factory — Dataset LOL",
@@ -135,7 +152,7 @@ LITERATURE_BENCHMARKS = [
 
 def resolve_checkpoint(ckpt_dir: str, preferred: str = "best_psnr.pth") -> Optional[Path]:
     """Return available checkpoint path inside ckpt_dir, prioritizing preferred."""
-    d = Path(ckpt_dir)
+    d = resolve_app_path(ckpt_dir)
     if not d.is_dir():
         return None
     for fname in (preferred, "best_psnr.pth", "infer_best_psnr.pth", "best_ssim.pth", "last.pth"):
@@ -146,7 +163,7 @@ def resolve_checkpoint(ckpt_dir: str, preferred: str = "best_psnr.pth") -> Optio
 
 
 def list_available_ckpt_files(ckpt_dir: str) -> List[str]:
-    d = Path(ckpt_dir)
+    d = resolve_app_path(ckpt_dir)
     if not d.is_dir():
         return []
     return [f for f in ("best_psnr.pth", "infer_best_psnr.pth", "best_ssim.pth", "last.pth") if (d / f).is_file()]
@@ -360,13 +377,13 @@ def render_pop_metric(label: str, value: str, pink_header: bool = False) -> None
         )
 
 
-@st.cache_resource
+@st.cache_resource(max_entries=3, show_spinner=False)
 def load_trained_model(cfg_path: str, ckpt_path: str) -> Tuple[dict, torch.nn.Module, torch.device]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    with open(cfg_path, "r", encoding="utf-8") as f:
+    with open(resolve_app_path(cfg_path), "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     model = build_model(cfg).to(device)
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+    ckpt = torch.load(resolve_app_path(ckpt_path), map_location=device, weights_only=False)
     state_dict = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
     model.load_state_dict(state_dict)
     model.eval()
@@ -386,9 +403,9 @@ def scan_dataset_folder(low_dir: Path, high_dir: Optional[Path]) -> List[Tuple[s
     return items
 
 
-@st.cache_data
+@st.cache_data(max_entries=2, show_spinner=False)
 def load_default_lol_items(folder_str: str) -> List[Tuple[str, Image.Image, Optional[Image.Image]]]:
-    low_path = Path(folder_str)
+    low_path = resolve_app_path(folder_str)
     high_guess = low_path.parent / "high"
     scanned = scan_dataset_folder(low_path, high_guess if high_guess.is_dir() else None)
     loaded: List[Tuple[str, Image.Image, Optional[Image.Image]]] = []
@@ -980,7 +997,7 @@ def render_combined_loss_curve(specs: List[dict]) -> Optional[Image.Image]:
     palette = ["#2B6BF3", "#00A878", "#FF4D8D", "#F59E0B", "#8B5CF6", "#0EA5E9"]
 
     for i, spec in enumerate(specs):
-        hist_path = Path("results") / spec["key"] / "history.csv"
+        hist_path = resolve_app_path("results") / spec["key"] / "history.csv"
         if not hist_path.is_file():
             continue
         df_h = pd.read_csv(hist_path)
@@ -1073,7 +1090,7 @@ def render_benchmark_section(selected_models: List[dict]) -> None:
         render_band_header("5. TABEL BENCHMARK & KURVA PELATIHAN", "QUANTITATIVE ANALYSIS")
 
         eval_state = st.session_state.get("eval_state")
-        csv_fallback = Path("results/eval15_comparison/comparison_summary.csv")
+        csv_fallback = resolve_app_path("results/eval15_comparison/comparison_summary.csv")
 
         tab_summary, tab_per_image, tab_curves = st.tabs(
             ["📊 Tabel & Grafik Perbandingan", "🖼️ Detail Skor Per-Citra", "📈 Kurva Pelatihan (Per Epoch)"]
@@ -1169,7 +1186,7 @@ def render_benchmark_section(selected_models: List[dict]) -> None:
                 st.image(combined_img, width="stretch")
 
             available_curve_specs = [
-                s for s in specs_for_curves if (Path("results") / s["key"] / "history.csv").is_file()
+                s for s in specs_for_curves if (resolve_app_path("results") / s["key"] / "history.csv").is_file()
             ]
             if available_curve_specs:
                 curve_choice = st.selectbox(
@@ -1180,7 +1197,7 @@ def render_benchmark_section(selected_models: List[dict]) -> None:
                 chosen_spec = available_curve_specs[
                     [f"{s['title']} ({s['key']})" for s in available_curve_specs].index(curve_choice)
                 ]
-                df_hist = pd.read_csv(Path("results") / chosen_spec["key"] / "history.csv")
+                df_hist = pd.read_csv(resolve_app_path("results") / chosen_spec["key"] / "history.csv")
                 detail_img = render_detailed_model_curve(df_hist, f"{chosen_spec['title']} ({chosen_spec['key']})")
                 st.image(detail_img, width="stretch")
 
