@@ -39,7 +39,7 @@ Agar evaluasi proyek ini bersifat ilmiah, terukur, dan tidak sekadar mengklaim p
 
 ### A. Mengapa Membandingkan Tiga Tingkatan Arsitektur?
 1. **Baseline 1 — `DnCNN` (Adaptasi RGB):**  
-   *DnCNN* menggunakan susunan konvolusi datar $3 \times 3$ tanpa lapisan *pooling*, dilengkapi `BatchNorm` dan koneksi residual aditif (`output = input + residual`). Model ini kami pilih sebagai tolok ukur paling dasar untuk menguji batas kemampuan arsitektur CNN datar (yang ber-*receptive field* sempit) saat harus memulihkan distribusi pencahayaan global pada citra gelap.
+   *DnCNN* menggunakan susunan konvolusi datar $3 \times 3$ tanpa lapisan *pooling*, dilengkapi `BatchNorm` dan koneksi residual aditif (`output = input + residual`). Model ini kami pilih sebagai tolak ukur paling dasar untuk menguji batas kemampuan arsitektur CNN datar (yang ber-*receptive field* sempit) saat harus memulihkan distribusi pencahayaan global pada citra gelap.
 2. **Baseline 2 — `U-Net Standar` (Domain RGB):**  
    Berbeda dari *DnCNN*, *U-Net* memiliki jalur *encoder–decoder* multiskala dan *skip connection* yang memungkinkan jaringan menangkap konteks pencahayaan global di lapisan dalam sambil menjaga detail spasial di lapisan awal. Pada implementasinya, kami menggunakan *bilinear resize-convolution* (`Upsample + Conv 3×3`) alih-alih `ConvTranspose2d` untuk menghindari artefak kotak-kotak (*checkerboard artifacts*), serta tidak menggunakan `BatchNorm` agar statistik kecerahan antar-citra tidak terdistorsi.
 3. **Model Usulan — `Attention-Guided Residual U-Net` (`Att-ResUNet`):**  
